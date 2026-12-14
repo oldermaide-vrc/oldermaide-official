@@ -311,6 +311,10 @@
   .cast-gallery img{
     display:block;width:100%;aspect-ratio:3/4;object-fit:cover;
   }
+  .cast-detail .strengths-label{
+    font-family:var(--serif);letter-spacing:.18em;color:var(--gold-soft);
+    margin:0 0 8px;font-size:.92rem;
+  }
   .cast-detail .quote{
     font-family:var(--serif);font-size:1.12rem;letter-spacing:.14em;
     color:var(--gold-soft);border-left:1px solid var(--gold-dim);
@@ -427,11 +431,11 @@
     ・「お知らせ」タブの列：日付／タイトル／内容／表示する
       行を下に追加していけば、日付の新しい順に最大5件まで表示されます。
       内容にURLを書くと、自動でリンクになります。
-    ・「キャスト」タブの列：名前／一言／表示する／写真ファイルID／紹介文／詳細／追加写真1〜3
+    ・「キャスト」タブの列：名前／一言／表示する／写真ファイルID／得意なこと／追加写真1〜5
       キャストはヘッダーの「キャスト」タブを開いた専用ページに、
       名前とメインの紹介画像のカードで並びます。
       カードを押すと、プルダウンで詳しい紹介が開きます。
-      「紹介文」「詳細」列の文章と、「追加写真1」「追加写真2」「追加写真3」列の
+      「得意なこと」列の文章と、「追加写真1」〜「追加写真5」列の
       写真（ファイルIDでもURLでも可）が、そのプルダウンの中に表示されます（任意）。
       追加写真は1つのセルに改行で複数入れても大丈夫です。
       「表示する」を FALSE にすると、その行は表示されません。
@@ -621,7 +625,6 @@
           <div class="cast-detail" id="castDetail0">
             <div class="cast-detail-in">
               <div class="cast-detail-body">
-                <p class="intro">洋館の個室で、あなただけの時間をお迎えします。扉を閉めた先では、日常を少し離れて、静かにお話ししたり、ゆっくりくつろいだり。個室の中でだけは、あなたがご主人様です。今宵は、どんな時間を過ごしましょうか。</p>
                 <p class="quote">「今宵、素敵な時間をあなたと…」</p>
               </div>
             </div>
@@ -882,7 +885,7 @@
         if (url && url !== mainUrl && urls.indexOf(url) === -1) { urls.push(url); }
       });
     });
-    return urls;
+    return urls.slice(0, 5);
   }
 
   function quoted(text) {
@@ -996,10 +999,11 @@
     detail.id = "castDetail" + index;
     var detailIn = el("div", "cast-detail-in");
     var detailBody = el("div", "cast-detail-body");
-    var intro = it["紹介文"] || it["紹介"];
-    var detailText = it["詳細"] || it["プロフィール"];
-    if (intro) { detailBody.appendChild(el("p", "intro", intro)); }
-    if (detailText) { detailBody.appendChild(el("p", "detail-text", detailText)); }
+    var strengths = it["得意なこと"] || it["詳細"] || it["プロフィール"];
+    if (strengths) {
+      detailBody.appendChild(el("p", "strengths-label", "得意なこと"));
+      detailBody.appendChild(el("p", "detail-text", strengths));
+    }
     var extraUrls = castExtraPhotoUrls(it, url);
     if (extraUrls.length) {
       var gallery = el("div", "cast-gallery");
@@ -1017,7 +1021,7 @@
       detailBody.appendChild(gallery);
     }
     if (it["一言"]) { detailBody.appendChild(el("p", "quote", quoted(it["一言"]))); }
-    if (!intro && !detailText && !it["一言"]) {
+    if (!strengths && !it["一言"] && !extraUrls.length) {
       detailBody.appendChild(el("p", "intro", "詳しい紹介は準備中です。"));
     }
     detailIn.appendChild(detailBody);
