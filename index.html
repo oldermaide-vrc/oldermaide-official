@@ -220,8 +220,7 @@
   .join-note p{margin:0;color:var(--ink-soft);flex:1;min-width:240px}
   .join-note strong{color:var(--ink);font-weight:500}
 
-  .reserve-action{margin-top:28px;text-align:center}
-  .reserve-action[hidden],.mystery-action[hidden]{display:none}
+  .mystery-action[hidden],#reserveBtn[hidden]{display:none}
   .mystery-action{margin-top:44px;text-align:center}
   .btn-mystery{
     display:inline-flex;align-items:center;justify-content:center;
@@ -443,7 +442,7 @@
       行を下に追加していけば、日付の新しい順に最大5件まで表示されます。
       内容にURLを書くと、自動でリンクになります。
     ・「設定」タブ：項目／値 の2列。「事前予約フォームURL」にURLを入れると
-      参加方法のところに事前予約ボタンが、「謎のボタンURL」にURLを入れると
+      トップの参加方法ボタンの隣に事前予約ボタンが、「謎のボタンURL」にURLを入れると
       ページ下部に謎のボタンが出ます。空欄なら出ません（隠しフォーム用）。
       「謎のボタン文字」でボタンの文字も変えられます（空欄なら「？」）。
     ・「キャスト」タブの列：名前／一言／表示する／写真ファイルID／得意なこと／追加写真1〜5
@@ -500,6 +499,7 @@
         <div class="hero-cta">
           <a class="btn btn-gold" href="https://x.com/OlderMaideVRC" target="_blank" rel="noopener">公式Xを見る</a>
           <a class="btn btn-ghost" href="#join">参加方法</a>
+          <a class="btn btn-ghost" id="reserveBtn" href="#" target="_blank" rel="noopener" hidden>事前予約フォームへ</a>
         </div>
       </div>
       <div class="poster-wrap">
@@ -608,9 +608,6 @@
           <h3>個室で、ご主人様として</h3>
           <p>洋館の個室で、お姉さんなメイドと2人きりの素敵な時間をお過ごしください。</p>
         </article>
-      </div>
-      <div class="reserve-action" id="reserveAction" hidden>
-        <a class="btn btn-gold" id="reserveBtn" href="#" target="_blank" rel="noopener">事前予約フォームへ</a>
       </div>
       <div class="join-note">
         <span class="mark">お願い</span>
@@ -765,7 +762,7 @@
       if (settings["事前予約ボタン文字"]) {
         reserveBtn.textContent = settings["事前予約ボタン文字"];
       }
-      document.getElementById("reserveAction").hidden = false;
+      reserveBtn.hidden = false;
     }
     var mysteryUrl = validHttpUrl(
       settings["謎のボタンURL"] || settings["謎のボタン"] || settings["隠しボタンURL"] || settings["隠しフォームURL"]);
